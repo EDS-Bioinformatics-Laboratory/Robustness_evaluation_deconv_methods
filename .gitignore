@@ -104,7 +104,6 @@
 /1_Generate_sc_ref_data/Results/*
 /2_Simulating_ST_data/Results/*
 /3_ST_methods/Results/*
-/3_ST_methods/Code/scripts_for_surfcloud/*
 /4_Analysis_results/Results/*
 /5_Post_analysis_work/Results/*
 
@@ -113,6 +112,13 @@
 /3_ST_methods/Code/logs/*
 /4_Analysis_results/Code/logs/*
 /5_Post_analysis_work/Code/logs/*
+
+/Additional_dataset/1_Generate_sc_ref_data/Results/*
+/Additional_dataset/2_Simulating_ST_data/Results/*
+/Additional_dataset/3_ST_methods/Results/*
+Additional_dataset/3_ST_methods/logs/*
+/Additional_dataset/4_Analysis_results/Results/*
+/Additional_dataset/5_Post_analysis_work/Results/*
 
 
 /renv/library/*
