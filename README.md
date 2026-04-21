@@ -11,6 +11,9 @@
  	- [Module 3: Deconvolution method results](#module-3-deconvolution-method-results)
   	- [Module 4: Analyse deconvolution results](#module-4-analyse-deconvolution-results)
  	- [Module 5: Post analysis results](#module-5-post-analysis-results)	 	
+* [Adding a new method or dataset](#adding-a-new-method-or-dataset)
+	- [Add a new method](#a-add-a-new-deconvolution-method)
+	- [Add a new dataset](#b-add-a-new-dataset) 	
 * [Known issues](#known-issues)
 * [Appendix A](#appendix-a)
 <br>
@@ -249,7 +252,7 @@ Seurat: for 2 instances of the rm11 scenario for ST1.
 	> &emsp;&emsp;&emsp;&emsp;Note: `Funky_plots.R` expects command line arguments as below;<br>
 	&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;arg1 - index of the simulated ST dataset [*options: 1, 2, 3* ] <br>
 	
-		To reproduce the results in the manuscript, the following provides the command line input,
+		To reproduce the results in the Supplementary Information Figure S9, the following provides the command line input,
 		Rscript Funky_plots.R 1
 	
 	- For validating the reproduction results and cross-checking the numbers with the original analysis below R script will generate plots that can be compared with those in the original analysis.
@@ -261,6 +264,97 @@ Seurat: for 2 instances of the rm11 scenario for ST1.
 			
 		To reproduce the results in the manuscript, the following provides the command line input,
 		Rscript Validate_numbers.R 1
+<br>
+
+
+## Adding a new method or dataset
+
+### A. Add a new deconvolution method
+
+A new method should be added by following the same logic already used in 3\_ST_methods, where each method has its own standalone R or Python script and its own output folders for each removal scenario (rm0, rm1, rm2, rm3, rm5, rm10, rm11).
+The method script should: 
+
+#### Step 1. Add the method script in Module 3
+Create a new script for the method inside 3\_ST_methods. The script should:
+
+-	take as input a reference dataset and one simulated ST dataset,
+-	run the method for one reference-removal scenario at a time,
+-	write the predicted cell type proportions in the same general format used by the existing methods,
+-	save results under the corresponding removal scenario directory.
+
+In practice, the easiest route is to copy the structure of one existing method script and adapt only the method-specific preprocessing and function call.
+
+#### Step 2. Run the method for all required scenarios
+Run the new method for:
+
+-	rm0 for baseline,
+-	the mismatch scenarios you want to benchmark (rm1, rm2, rm3, etc.).
+
+The key requirement is that the output file naming and directory placement are consistent with the other methods, so that the downstream scripts in Module 4 can discover and process the results automatically.
+
+#### Step 3. Include the method name in Module 4 metric calculations
+Module 4 contains the scripts that calculate:
+
+- JSD,
+-	RMSE,
+-	cell type reassignment
+
+To include a new method in these calculations, update the method list used by:
+
+-	`Get_JSD_results.R`
+-	`Get_RMSE_results.R`
+-	`Get_celltype_assignment_results.R`
+
+If the new method outputs spot-by-cell-type proportions in the same structure as the existing methods, no major code changes should be needed beyond adding the method name and its result path.
+
+#### Step 4. Generate summary plots in Module 5
+Once JSD/RMSE/reassignment results exist for the new method, the final plots can be regenerated in 5\_Post\_analysis_work/Code/. In particular:
+
+-	`Fig_jsd_rmse_plots.R` generates the JSD/RMSE figures,
+-	`Fig_celltype_assignments.R` generates reassignment figures,
+-	`Funky_plots.R` generates the summary ranking plot used for overview figures such as Figure 5.
+
+So, after the new method is added to Module 4 outputs, it can be included in the summary rankings simply by rerunning the post-analysis scripts.
+
+
+### B. Add a new dataset
+
+A new dataset can be incorporated by following the same module logic, but with dataset-specific reference generation and ST simulation.
+
+#### Step 1. Create the new single-cell reference in Module 1
+Add scripts and settings in 1\_Generate\_sc\_ref_data for preprocessing the new single-cell dataset and creating the final reference object. The resulting processed reference should play the same role as sc.ref.data.rds in the current workflow.
+
+This step typically includes:
+
+-	loading the raw single-cell dataset,
+-	filtering and annotation,
+-	optional downsampling of overrepresented cell types,
+-	saving the processed reference dataset.
+
+#### Step 2. Simulate ST data in Module 2
+Use the same simulation framework in 2\_Simulating\_ST_data to generate one or more ST datasets from the new reference. The current framework supports multiple ST settings by varying the number of cells and cell types per spot.
+
+For a new dataset, keep the same simulated dataset naming logic if possible, for example ST1, ST2, ST3.
+
+This makes it easier to reuse the downstream scripts with minimal changes.
+
+#### Step 3. Define removal scenarios for the new dataset
+Create the mismatch scenarios appropriate for the new reference:
+
+- rm0 for baseline,
+- rm1, rm2, rm3, etc. for mismatch,
+- and, dataset-specific definitions of similar pairs/triplets.
+
+This is the dataset-specific part that must be updated carefully, because the removal scenarios depend on the available cell types and their biological/transcriptional similarity.
+
+#### Step 4. Reuse Modules 3–5
+Once the new reference dataset and ST simulations are available, the rest of the workflow is the same:
+
+-	run each deconvolution method in 3\_ST_methods,
+-	calculate JSD/RMSE/reassignment in 4\_Analysis_results,
+-	generate final figures in 5\_Post\_analysis_work.
+
+This means that a new dataset does not require redesigning the evaluation framework; it mainly requires providing the expected inputs to the existing modules
 <br>
 
 ## Known issues

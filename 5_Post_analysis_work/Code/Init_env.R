@@ -68,7 +68,8 @@ packagesList <-
     "funkyheatmap", # funky plots for summarizing all the results
     "filesstrings", # to move files
     "clustree", # cluster maps for different resolutions
-    "sceasy" # converting seurat object to anndata object - 0.0.6
+    "sceasy", # converting seurat object to anndata object - 0.0.6
+    "PMCMRplus"
   )
 
 

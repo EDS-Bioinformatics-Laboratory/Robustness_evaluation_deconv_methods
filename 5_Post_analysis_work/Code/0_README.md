@@ -30,5 +30,9 @@ Manual testing, each script can be run independently. More instructions can be f
 
 **Validate_numbers.R:** The script generates barplot for number of cells per celltype in the integrated single-cell reference dataset. It also generates heatmap plots for JSD/RMSE values for all scenarios in each ST dataset. These results can be cross-verified with the results produced in the original analysis.
 
+**Fig\_per\_celltype\_error_plots.R:** generates per-cell-type error plots.
+
+**Statistical\_comparison_methods.R:** runs statistical comparisons and writes tabular outputs.
+
 
 **logs:** This consists of log (text) files from the execution for reference.

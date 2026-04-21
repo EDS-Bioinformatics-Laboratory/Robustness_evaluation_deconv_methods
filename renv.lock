@@ -83,6 +83,17 @@
       "Repository": "CRAN",
       "Hash": "4e348572ffcaa2fb1e610e7a941f6f3a"
     },
+    "BWStest": {
+      "Package": "BWStest",
+      "Version": "0.2.3",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rcpp",
+        "memoise"
+      ],
+      "Hash": "7d4cbde55d00bd2b796b96d38c38be61"
+    },
     "Biobase": {
       "Package": "Biobase",
       "Version": "2.54.0",
@@ -685,6 +696,25 @@
       ],
       "Hash": "224e3b351776723e729c944c8f15a225"
     },
+    "PMCMRplus": {
+      "Package": "PMCMRplus",
+      "Version": "1.9.12",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "BWStest",
+        "MASS",
+        "R",
+        "Rmpfr",
+        "SuppDists",
+        "gmp",
+        "kSamples",
+        "multcompView",
+        "mvtnorm",
+        "stats"
+      ],
+      "Hash": "f8de2251d038370300412802bb809927"
+    },
     "R6": {
       "Package": "R6",
       "Version": "2.5.1",
@@ -877,6 +907,20 @@
       ],
       "Hash": "0ddbe51591ab1d3e7362e0da3727c837"
     },
+    "Rmpfr": {
+      "Package": "Rmpfr",
+      "Version": "1.1-2",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "R",
+        "gmp",
+        "methods",
+        "stats",
+        "utils"
+      ],
+      "Hash": "f3fb01841c6fb5e3d8050791e5b74e67"
+    },
     "Rtsne": {
       "Package": "Rtsne",
       "Version": "0.15",
@@ -1034,8 +1078,8 @@
       "Package": "SeuratDisk",
       "Version": "0.0.0.9019",
       "Source": "GitHub",
-      "RemoteType": "github",
       "Remotes": "satijalab/seurat-data",
+      "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteRepo": "seurat-disk",
       "RemoteUsername": "mojaveazure",
@@ -1153,6 +1197,16 @@
         "utils"
       ],
       "Hash": "619feb3635b27a198477316a033b1ea8"
+    },
+    "SuppDists": {
+      "Package": "SuppDists",
+      "Version": "1.1-9.9",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "R"
+      ],
+      "Hash": "472dda0e78c33b2867842b046fa22f11"
     },
     "V8": {
       "Package": "V8",
@@ -2544,6 +2598,17 @@
       ],
       "Hash": "4f2596dfb05dac67b9dc558e5c6fba2e"
     },
+    "gmp": {
+      "Package": "gmp",
+      "Version": "0.7-5.1",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "R",
+        "methods"
+      ],
+      "Hash": "8c5adf06139c3491c3ffa93f1dca19a2"
+    },
     "goftest": {
       "Package": "goftest",
       "Version": "1.2-3",
@@ -2956,6 +3021,19 @@
       ],
       "Hash": "68c37fd8f863c6273dcd24928c17d6e1"
     },
+    "kSamples": {
+      "Package": "kSamples",
+      "Version": "1.2-12",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "SuppDists",
+        "graphics",
+        "methods",
+        "stats"
+      ],
+      "Hash": "aac7514963490939905daf6fb47a938a"
+    },
     "knitr": {
       "Package": "knitr",
       "Version": "1.40",
@@ -3313,6 +3391,16 @@
       ],
       "Hash": "9fd59716311ee82cba83dc2826fc5577"
     },
+    "multcompView": {
+      "Package": "multcompView",
+      "Version": "0.1-11",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "grid"
+      ],
+      "Hash": "e043f633d898be14de143d5a32457a78"
+    },
     "munsell": {
       "Package": "munsell",
       "Version": "0.5.0",
@@ -3323,6 +3411,17 @@
         "methods"
       ],
       "Hash": "6dfe8bf774944bd5595785e3229d8771"
+    },
+    "mvtnorm": {
+      "Package": "mvtnorm",
+      "Version": "1.3-6",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "R",
+        "stats"
+      ],
+      "Hash": "7378e1dd1e59548bfe41a236d62c9074"
     },
     "nlme": {
       "Package": "nlme",
@@ -3376,6 +3475,17 @@
         "askpass"
       ],
       "Hash": "69fdf291af288f32fd4cd93315084ea8"
+    },
+    "org.Hs.eg.db": {
+      "Package": "org.Hs.eg.db",
+      "Version": "3.14.0",
+      "Source": "Bioconductor",
+      "Requirements": [
+        "AnnotationDbi",
+        "R",
+        "methods"
+      ],
+      "Hash": "c2973e555d388f8aca8857c314bfbd2e"
     },
     "pROC": {
       "Package": "pROC",
@@ -5037,8 +5147,8 @@
       "Package": "xbioc",
       "Version": "0.1.19",
       "Source": "GitHub",
-      "RemoteType": "github",
       "Remotes": "renozao/pkgmaker@develop",
+      "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteRepo": "xbioc",
       "RemoteUsername": "renozao",

@@ -1,0 +1,81 @@
+R version 4.1.2 (2021-11-01)
+Platform: x86_64-apple-darwin17.0 (64-bit)
+Running under: macOS 26.1
+
+Matrix products: default
+LAPACK: /Library/Frameworks/R.framework/Versions/4.1/Resources/lib/libRlapack.dylib
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+attached base packages:
+[1] grid      stats     graphics  grDevices datasets  utils    
+[7] methods   base     
+
+other attached packages:
+ [1] caret_6.0-94       lattice_0.20-45    RColorBrewer_1.1-3
+ [4] funkyheatmap_0.5.0 forcats_0.5.1      patchwork_1.1.1   
+ [7] gridExtra_2.3      cowplot_1.1.1      reshape2_1.4.4    
+[10] tibble_3.2.1       tidyr_1.3.0        dplyr_1.1.1       
+[13] ggplot2_3.4.1     
+
+loaded via a namespace (and not attached):
+  [1] Seurat_4.1.0          Rtsne_0.15           
+  [3] colorspace_2.0-2      deldir_1.0-6         
+  [5] ellipsis_0.3.2        class_7.3-19         
+  [7] ggridges_0.5.3        spatstat.data_2.1-2  
+  [9] rstudioapi_0.13       leiden_0.3.9         
+ [11] listenv_0.8.0         farver_2.1.0         
+ [13] ggrepel_0.9.3         prodlim_2023.03.31   
+ [15] fansi_1.0.2           lubridate_1.8.0      
+ [17] codetools_0.2-18      splines_4.1.2        
+ [19] polyclip_1.10-0       jsonlite_1.7.3       
+ [21] pROC_1.18.0           ica_1.0-2            
+ [23] cluster_2.1.2         png_0.1-7            
+ [25] uwot_0.1.11           spatstat.sparse_2.1-0
+ [27] sctransform_0.3.3     ggforce_0.3.3        
+ [29] shiny_1.7.1           BiocManager_1.30.22  
+ [31] compiler_4.1.2        httr_1.4.5           
+ [33] assertthat_0.2.1      SeuratObject_4.0.4   
+ [35] Matrix_1.3-4          fastmap_1.1.0        
+ [37] lazyeval_0.2.2        cli_3.6.1            
+ [39] later_1.3.0           tweenr_1.0.2         
+ [41] htmltools_0.5.2       tools_4.1.2          
+ [43] igraph_1.4.2          gtable_0.3.0         
+ [45] glue_1.6.2            RANN_2.6.1           
+ [47] Rcpp_1.0.8.3          scattermore_0.7      
+ [49] vctrs_0.6.1           nlme_3.1-153         
+ [51] iterators_1.0.13      lmtest_0.9-39        
+ [53] spatstat.random_2.2-0 timeDate_4022.108    
+ [55] gower_1.0.1           stringr_1.5.0        
+ [57] globals_0.14.0        rbibutils_2.2.13     
+ [59] mime_0.12             miniUI_0.1.1.1       
+ [61] lifecycle_1.0.3       irlba_2.3.5          
+ [63] renv_1.0.7            goftest_1.2-3        
+ [65] future_1.23.0         MASS_7.3-54          
+ [67] zoo_1.8-9             scales_1.2.1         
+ [69] ipred_0.9-14          spatstat.core_2.4-2  
+ [71] spatstat.utils_2.3-0  promises_1.2.0.1     
+ [73] parallel_4.1.2        reticulate_1.24      
+ [75] pbapply_1.5-0         rpart_4.1-15         
+ [77] stringi_1.7.12        foreach_1.5.1        
+ [79] hardhat_1.3.0         lava_1.7.2.1         
+ [81] Rdpack_2.4            rlang_1.1.0          
+ [83] pkgconfig_2.0.3       matrixStats_0.61.0   
+ [85] tensor_1.5            ROCR_1.0-11          
+ [87] purrr_1.0.1           labeling_0.4.2       
+ [89] recipes_1.0.6         htmlwidgets_1.5.4    
+ [91] tidyselect_1.2.0      parallelly_1.30.0    
+ [93] RcppAnnoy_0.0.19      plyr_1.8.6           
+ [95] magrittr_2.0.3        R6_2.5.1             
+ [97] generics_0.1.2        DBI_1.1.2            
+ [99] mgcv_1.8-38           pillar_1.9.0         
+[101] withr_2.5.0           fitdistrplus_1.1-6   
+[103] abind_1.4-5           survival_3.2-13      
+[105] nnet_7.3-16           future.apply_1.8.1   
+[107] KernSmooth_2.23-20    utf8_1.2.2           
+[109] spatstat.geom_2.4-0   plotly_4.10.0        
+[111] data.table_1.14.2     ModelMetrics_1.2.2.2 
+[113] digest_0.6.29         xtable_1.8-4         
+[115] httpuv_1.6.5          stats4_4.1.2         
+[117] munsell_0.5.0         viridisLite_0.4.0    

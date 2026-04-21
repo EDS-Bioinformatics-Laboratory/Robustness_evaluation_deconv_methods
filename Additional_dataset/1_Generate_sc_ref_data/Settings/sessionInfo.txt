@@ -1,0 +1,66 @@
+R version 4.1.2 (2021-11-01)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 22.04.5 LTS
+
+Matrix products: default
+BLAS:   /opt/R/4.1.2/lib/R/lib/libRblas.so
+LAPACK: /opt/R/4.1.2/lib/R/lib/libRlapack.so
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices datasets  utils     methods  
+[8] base     
+
+other attached packages:
+ [1] RColorBrewer_1.1-3   clustree_0.5.0       ggraph_2.1.0        
+ [4] dplyr_1.1.1          ggplot2_3.4.1        org.Hs.eg.db_3.14.0 
+ [7] AnnotationDbi_1.56.2 IRanges_2.28.0       S4Vectors_0.32.3    
+[10] Biobase_2.54.0       BiocGenerics_0.40.0  reticulate_1.24     
+[13] Matrix_1.3-4         SeuratObject_4.0.4   Seurat_4.1.0        
+
+loaded via a namespace (and not attached):
+  [1] Rtsne_0.15             colorspace_2.0-2       deldir_1.0-6          
+  [4] ellipsis_0.3.2         ggridges_0.5.3         XVector_0.34.0        
+  [7] spatstat.data_2.1-2    farver_2.1.0           leiden_0.3.9          
+ [10] listenv_0.8.0          graphlayouts_0.8.0     ggrepel_0.9.3         
+ [13] bit64_4.0.5            fansi_1.0.2            codetools_0.2-18      
+ [16] splines_4.1.2          cachem_1.0.6           polyclip_1.10-0       
+ [19] jsonlite_1.7.3         ica_1.0-2              cluster_2.1.2         
+ [22] png_0.1-7              uwot_0.1.11            ggforce_0.3.3         
+ [25] shiny_1.7.1            sctransform_0.3.3      spatstat.sparse_2.1-0 
+ [28] BiocManager_1.30.22    compiler_4.1.2         httr_1.4.5            
+ [31] fastmap_1.1.0          lazyeval_0.2.2         cli_3.6.1             
+ [34] tweenr_1.0.2           later_1.3.0            htmltools_0.5.2       
+ [37] tools_4.1.2            igraph_1.4.2           GenomeInfoDbData_1.2.7
+ [40] gtable_0.3.0           glue_1.6.2             RANN_2.6.1            
+ [43] reshape2_1.4.4         Rcpp_1.0.8.3           scattermore_0.7       
+ [46] Biostrings_2.62.0      vctrs_0.6.1            nlme_3.1-153          
+ [49] lmtest_0.9-39          spatstat.random_2.2-0  stringr_1.5.0         
+ [52] globals_0.14.0         mime_0.12              miniUI_0.1.1.1        
+ [55] lifecycle_1.0.3        irlba_2.3.5            renv_1.0.7            
+ [58] goftest_1.2-3          future_1.23.0          zlibbioc_1.40.0       
+ [61] MASS_7.3-54            zoo_1.8-9              scales_1.2.1          
+ [64] tidygraph_1.2.1        spatstat.core_2.4-2    promises_1.2.0.1      
+ [67] spatstat.utils_2.3-0   parallel_4.1.2         memoise_2.0.1         
+ [70] pbapply_1.5-0          gridExtra_2.3          rpart_4.1-15          
+ [73] stringi_1.7.12         RSQLite_2.2.9          GenomeInfoDb_1.30.1   
+ [76] bitops_1.0-7           rlang_1.1.0            pkgconfig_2.0.3       
+ [79] matrixStats_0.61.0     lattice_0.20-45        ROCR_1.0-11           
+ [82] purrr_1.0.1            tensor_1.5             patchwork_1.1.1       
+ [85] htmlwidgets_1.5.4      cowplot_1.1.1          bit_4.0.4             
+ [88] tidyselect_1.2.0       parallelly_1.30.0      RcppAnnoy_0.0.19      
+ [91] plyr_1.8.6             magrittr_2.0.3         R6_2.5.1              
+ [94] generics_0.1.2         DBI_1.1.2              withr_2.5.0           
+ [97] pillar_1.9.0           mgcv_1.8-38            fitdistrplus_1.1-6    
+[100] RCurl_1.98-1.5         KEGGREST_1.34.0        survival_3.2-13       
+[103] abind_1.4-5            tibble_3.2.1           future.apply_1.8.1    
+[106] crayon_1.4.2           KernSmooth_2.23-20     utf8_1.2.2            
+[109] spatstat.geom_2.4-0    plotly_4.10.0          viridis_0.6.2         
+[112] grid_4.1.2             data.table_1.14.2      blob_1.2.3            
+[115] digest_0.6.29          xtable_1.8-4           tidyr_1.3.0           
+[118] httpuv_1.6.5           munsell_0.5.0          viridisLite_0.4.0     

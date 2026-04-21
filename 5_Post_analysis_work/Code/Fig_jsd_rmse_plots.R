@@ -65,9 +65,8 @@ jsd.base <- ggplot(jsdPlot1, aes(x = variable, y = value)) +
     axis.title.x = element_blank(),
     axis.title.y = element_text(size = 14, angle = 90, vjust = 0.5, color = "dodgerblue4"),
     panel.grid.minor = element_blank(),
-    panel.grid.major = element_line(colour = "grey95", linewidth = 0.1)
-  ) + NoLegend() +
-  ggtitle("Baseline scenario")
+    panel.grid.major = element_line(colour = "grey90", linewidth = 0.1)
+  ) + NoLegend() 
 
 rmse.base <- ggplot(rmsePlot1, aes(x = variable, y = value)) +
   geom_violin(trim = T) +
@@ -87,14 +86,13 @@ rmse.base <- ggplot(rmsePlot1, aes(x = variable, y = value)) +
     axis.title.x = element_blank(),
     axis.title.y = element_text(size = 14, angle = 90, vjust = 0.5, color = "dodgerblue4"),
     panel.grid.minor = element_blank(),
-    panel.grid.major = element_line(colour = "grey95", linewidth = 0.1)
-  ) + NoLegend() +
-  ggtitle("Baseline scenario")
+    panel.grid.major = element_line(colour = "grey90", linewidth = 0.1)
+  ) + NoLegend() 
 
-# png(file = paste0(Results, "Fig_baseline_st_", st_num, ".png"),
-#     res = 450, width = 9.6, height = 6, units = "in")
-# print(plot_grid(jsd.base, rmse.base,  ncol = 1, rel_heights = c(.7, .8, .15)))
-# dev.off()
+png(file = paste0(Results, "Fig_baseline_st_", st_num, ".png"),
+    res = 450, width = 9.6, height = 6, units = "in")
+print(plot_grid(jsd.base, rmse.base,  ncol = 1, rel_heights = c(.7, .8, .15)))
+dev.off()
 
 
 jsd.list <- jsd.lists
@@ -118,16 +116,15 @@ jsd.other <- lapply(1:1, function(m) {
     # scale_y_continuous(breaks = c(-1, -0.50, 0.00, 0.50, 1.00), limits = c(-.75, 1)) +
     theme_classic() +
     theme(
-      panel.grid.minor = element_blank(),
       plot.title = element_text(size = 12, color = "#05445E", hjust = 0),
       axis.text.x = element_blank(),
       axis.text.y = element_text(size = 13, color = "black"),
       axis.title.x = element_blank(),
       axis.title.y = element_text(size = 14, angle = 90, vjust = 0.5, color = "dodgerblue4"),
       panel.background = element_rect(fill = "white"),
-      panel.grid.major = element_line(colour = "grey95", linewidth = 0.1)
-    ) + NoLegend() +
-    ggtitle("Cell type mismatch scenario")
+      panel.grid.minor = element_line(colour = "grey95", linewidth = 0.1),
+      panel.grid.major = element_line(colour = "grey85", linewidth = 0.1)
+    ) + NoLegend()
 })
 
 rmse.list <- rmse.lists
@@ -156,25 +153,24 @@ rmse.other <- lapply(1:1, function(m) {
       legend.title = element_text(size = 10, color = "black"),
       legend.text = element_text(size = 8),
       legend.key.size = unit(0.5, "cm"),
-      panel.grid.minor = element_blank(),
       plot.title = element_text(size = 12, color = "#05445E", hjust = 0),
       axis.text.x = element_text(size = 12, color = "dodgerblue4", vjust = 1),
       axis.text.y = element_text(size = 13, color = "black", hjust = 1),
       axis.title.x = element_blank(),
       axis.title.y = element_text(size = 14, angle = 90, vjust = 0.5, color = "dodgerblue4"),
       panel.background = element_rect(fill = "white"),
-      panel.grid.major = element_line(colour = "grey95", linewidth = 0.1)
+      panel.grid.minor = element_line(colour = "grey95", linewidth = 0.1),
+      panel.grid.major = element_line(colour = "grey85", linewidth = 0.1)
     ) + 
     guides(fill = guide_legend(nrow = 1)) +
     scale_fill_discrete(name = "# missing cell types     ",
-                        labels = c("1", "2", "3", "5", "10", "11")) + 
-    ggtitle("Cell type mismatch scenario")
+                        labels = c("1", "2", "3", "5", "10", "11")) 
 })
 
 
 png(file = paste0(Results, "Fig_removal_scenario_st_", st_num, ".png"),
     res = 450, width = 9.6, height = 6, units = "in")
-print(plot_grid(jsd.other[[1]], rmse.other[[1]], ncol = 1, rel_heights = c(.7, .9)))
+print(plot_grid(jsd.other[[1]], rmse.other[[1]], ncol = 1, rel_heights = c(.73, .9)))
 dev.off()
 
 
@@ -222,10 +218,21 @@ delta.full <- left_join(full_grid, delta.jsd.median, by = c("x", "variable"))
 # custom ordering method name in the facets
 delta.full$variable <- factor(delta.full$variable, levels = cust_methods)
 
+# slopes for each method
+slopes <- delta.full %>%
+  dplyr::group_by(variable) %>%
+  dplyr::summarise(
+    slope = coef(lm(value ~ x, data = pick(x, value)))[2],
+    .groups = "drop"
+  )
+
 # Plot the delta JSD median values and add a regression line
 gg1 <- ggplot(delta.full, aes(x = x, y = value, colour = variable)) +
   geom_point(na.rm = TRUE) +
   geom_smooth(method = "lm", se = FALSE, na.rm = TRUE, linewidth = .5) +
+  geom_text(data = slopes,
+            aes(x = 8, y = Inf, label = paste0("Slope = ", round(slope, 4))),
+            inherit.aes = FALSE, hjust = 1.1, vjust = 1.2, size = 2.5, colour = "black") +
   facet_wrap(~ variable, nrow = 1, scales = "free_x") +
   scale_x_continuous(breaks = 1:11, labels = as.character(1:11)) +
   labs(x = "", y = expression(Delta*"JSD (median)")) +
@@ -235,7 +242,7 @@ gg1 <- ggplot(delta.full, aes(x = x, y = value, colour = variable)) +
     strip.text = element_text(size = 11, color = "dodgerblue2"),
     panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5),
     panel.grid.minor = element_blank(),
-    axis.text.x = element_text(size = 7, color = "black", vjust = 1),
+    axis.text.x = element_text(size = 7, color = "black", vjust = 1, angle = 30),
     axis.text.y = element_text(size = 10, color = "black", hjust = 1),
     # axis.title.x = element_text(size = 12, angle = 0, vjust = 0.5, color = "dodgerblue4"),
     axis.title.y = element_text(size = 12, angle = 90, vjust = 0.5, color = "dodgerblue4"),
@@ -276,10 +283,21 @@ delta.full <- left_join(full_grid, delta.rmse.median, by = c("x", "variable"))
 # custom ordering method name in the facets
 delta.full$variable <- factor(delta.full$variable, levels = cust_methods)
 
+# slopes for each method
+slopes <- delta.full %>%
+  dplyr::group_by(variable) %>%
+  dplyr::summarise(
+    slope = coef(lm(value ~ x, data = pick(x, value)))[2],
+    .groups = "drop"
+  )
+
 # Plot the delta JSD median values and add a regression line
 gg2 <- ggplot(delta.full, aes(x = x, y = value, colour = variable)) +
   geom_point(na.rm = TRUE) +
   geom_smooth(method = "lm", se = FALSE, na.rm = TRUE, linewidth = .5) +
+  geom_text(data = slopes,
+            aes(x = 8, y = Inf, label = paste0("Slope = ", round(slope, 4))),
+            inherit.aes = FALSE, hjust = 1.1, vjust = 1.2, size = 2.5, colour = "black") +
   facet_wrap(~ variable, nrow = 1, scales = "free_x") +
   scale_x_continuous(breaks = 1:11, labels = as.character(1:11)) +
   labs(x = "# missing cell types", y = expression(Delta*"RMSE (median)")) +
@@ -289,7 +307,7 @@ gg2 <- ggplot(delta.full, aes(x = x, y = value, colour = variable)) +
     strip.text = element_text(size = 11, color = "dodgerblue2"),
     panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5),
     panel.grid.minor = element_blank(),
-    axis.text.x = element_text(size = 7, color = "black", vjust = 1),
+    axis.text.x = element_text(size = 7, color = "black", vjust = 1, angle = 30),
     axis.text.y = element_text(size = 10, color = "black", hjust = 1),
     axis.title.x = element_text(size = 12, angle = 0, vjust = 0.5, color = "dodgerblue4"),
     axis.title.y = element_text(size = 12, angle = 90, vjust = 0.5, color = "dodgerblue4"),
