@@ -150,7 +150,7 @@ Installation steps for Windows OS can be found in [Appendix A](./#appendix-a). N
 		(6) ./Execute_R_based_methods.sh 1 5 rm10
 		(7) ./Execute_R_based_methods.sh 1 5 rm11
 		
-	&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; replace `Execute_R_based_methods.sh` by `Execute_python_based_methods.sh` for executing python-based methods. 
+	&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; replace `Execute_R_based_methods.sh` by `Execute_python_based_methods.sh` for executing Python-based methods. 
 	
 	*The standalone scripts for each deconvolution method expect the command line arguments as below; notice the different versions of argument* **arg2**.
 
@@ -363,7 +363,7 @@ This means that a new dataset does not require redesigning the evaluation framew
 
 The analysis is carried out with fields package version 13.3, developed under R version 4.1.2, and RStudio, built for x86_64 architecture.
 
-If you use MacOS with arm\_64 architecture and install RStudio built for x86\_64 architecture, it will use the underlying 'Rosetta2' to run RStudio with x86\_64 architecture, and you will able to install the required 13.3 version of the fields package from CRAN archives.
+If you use macOS with arm\_64 architecture and install RStudio built for x86\_64 architecture, it will use the underlying 'Rosetta2' to run RStudio with x86\_64 architecture, and you will able to install the required 13.3 version of the fields package from CRAN archives.
 But if you install RStudio built for arm\_64, it will run with the native silicon chip, and then you will get the error below,
 
 
