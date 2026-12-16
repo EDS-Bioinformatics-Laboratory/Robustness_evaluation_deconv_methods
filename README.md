@@ -255,7 +255,7 @@ Seurat: for 2 instances of the rm11 scenario for ST1.
 		To reproduce the results in the Supplementary Information Figure S9, the following provides the command line input,
 		Rscript Funky_plots.R 1
 	
-	- For validating the reproduction results and cross-checking the numbers with the original analysis below R script will generate plots that can be compared with those in the original analysis.
+	- For validating the reproduction results and cross-checking the numbers with the original analysis the following R script generates plots that can be compared with those in the original analysis.
 
 
 	&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`Rscript Validate_numbers.R` *arg1* <br>
@@ -516,7 +516,7 @@ Please follow the solution available in the reported issue; if the problem persi
 #### 3. Creating conda virtual environment with environment.yml
 
 
-The `environment.yml` is generated on the linux system and thus you can get error like below.
+The `environment.yml` is generated on the Linux system and thus you can get error like below.
 
 ```
 PackagesNotFoundError: The following packages are not available from current channels:
@@ -534,7 +534,7 @@ PackagesNotFoundError: The following packages are not available from current cha
 
 The R script uses installed Python using the RETICULATE package. You get this error if the package cannot find the proper Python installation.
 
-The issue can be resolved by adding the line below at the beginning of the R script that is giving the error to set up the path for RETICULATE_python.
+The issue can be resolved by adding the line below at the beginning of the R script that is giving the error to set up the path for RETICULATE_PYTHON.
 
 `Sys.setenv(RETICULATE_PYTHON="path_of_the_desired_python_installation")`
 
